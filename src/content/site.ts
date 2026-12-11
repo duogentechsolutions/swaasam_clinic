@@ -8,8 +8,15 @@
  */
 
 export const site = {
-  /** Production URL, used for canonical links, sitemap and social previews. */
-  url: "https://swaasam.example",
+  /**
+   * Production URL, used for canonical links, sitemap and social previews.
+   * Set NEXT_PUBLIC_SITE_URL (e.g. https://swaasamclinic.in) once you have a
+   * custom domain; on Vercel it otherwise falls back to the project's
+   * production domain.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://swaasam.example"),
 
   clinic: "Swaasam Chest Clinic",
   short: "Swaasam",
