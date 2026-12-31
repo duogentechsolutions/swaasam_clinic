@@ -9,7 +9,7 @@ export function WhyChoose() {
         <Reveal className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <p className="eyebrow">Why patients choose us</p>
-            <h2 id="why-title" className="mt-4 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.08]">Care that is specialist, measured and personal.</h2>
+            <h2 id="why-title" className="mt-4 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.08]">Care that is specialised, measured and personal.</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">
               Good respiratory care depends on accurate measurement, experienced hands and time to listen. These are the principles every visit is built on.
             </p>
