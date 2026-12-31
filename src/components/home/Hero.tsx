@@ -16,6 +16,8 @@ const up = (d: number) => ({
 
 export function Hero() {
   const d = site.doctor;
+  // White badge text needs a dark backing over the photo.
+  const badgeBg = site.portrait ? "bg-navy/85" : "bg-white/8";
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="hero-title">
       <div className="hairline-grid absolute inset-0 -z-10" />
@@ -56,16 +58,18 @@ export function Hero() {
           className="relative mx-auto aspect-[4/4.2] w-full max-w-[34rem] lg:col-span-5 lg:max-w-none"
         >
           {site.portrait ? (
-            <Portrait priority className="absolute inset-[6%] shadow-2xl" />
+            <div className="absolute inset-[6%]">
+              <Portrait priority className="h-full w-full shadow-2xl" />
+            </div>
           ) : (
             <LungArt id="hero" className="absolute inset-0 h-full w-full" />
           )}
 
           <motion.div
             initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.8, ease }}
-            className="absolute left-0 top-[16%] sm:left-[2%]"
+            className={`absolute left-0 sm:left-[2%] ${site.portrait ? "-top-[11%] sm:-top-[4%]" : "top-[16%]"}`}
           >
-            <div className="animate-float rounded-2xl border border-white/12 bg-white/8 p-4 pr-6 backdrop-blur-md">
+            <div className={`animate-float rounded-2xl border border-white/12 ${badgeBg} p-4 pr-6 backdrop-blur-md`}>
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-teal/30 text-teal-200"><Microscope className="size-5" aria-hidden="true" /></span>
                 <div>
@@ -78,9 +82,9 @@ export function Hero() {
 
           <motion.div
             initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 1, ease }}
-            className="absolute bottom-[12%] right-0 sm:right-[2%]"
+            className={`absolute right-0 sm:right-[2%] ${site.portrait ? "bottom-[7%]" : "bottom-[12%]"}`}
           >
-            <div className="animate-float rounded-2xl border border-white/12 bg-white/8 p-4 pr-6 backdrop-blur-md [animation-delay:-3.5s]">
+            <div className={`animate-float rounded-2xl border border-white/12 ${badgeBg} p-4 pr-6 backdrop-blur-md [animation-delay:-3.5s]`}>
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-teal/30 text-teal-200"><MoonStar className="size-5" aria-hidden="true" /></span>
                 <div>

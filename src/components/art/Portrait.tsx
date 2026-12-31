@@ -9,13 +9,13 @@ import { LungArt } from "./LungArt";
 export function Portrait({ className = "", priority = false, id = "portrait" }: { className?: string; priority?: boolean; id?: string }) {
   const p = site.portrait;
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-navy ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl ${p ? "bg-white bg-gradient-to-b from-white to-teal-200/60" : "bg-navy"} ${className}`}>
       {p ? (
         <Image
           src={p.src} width={p.width} height={p.height} priority={priority}
           alt={`${site.doctor.name}, ${site.doctor.designation}`}
           sizes="(min-width: 1024px) 40vw, 100vw"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-top mix-blend-multiply"
         />
       ) : (
         <>

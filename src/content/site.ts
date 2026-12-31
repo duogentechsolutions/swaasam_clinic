@@ -80,7 +80,7 @@ export const site = {
    * { src: "/doctor.jpg", width: 1200, height: 1500 }. null = the site uses its
    * anatomical artwork instead, and never a stock photo.
    */
-  portrait: null as null | { src: string; width: number; height: number },
+  portrait: { src: "/doctor.jpg", width: 1067, height: 1280 } as null | { src: string; width: number; height: number },
 
   /** Link to the clinic's Google reviews, used when there are no testimonials. */
   reviewsUrl: "https://share.google/iwFTdsrHZ7Xy8xYKQ",
