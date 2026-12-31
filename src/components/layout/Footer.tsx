@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { nav, site } from "@/content/site";
@@ -59,9 +60,13 @@ export function Footer() {
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col gap-3 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {site.clinic}. Information on this website is general education, not a substitute for medical advice.</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:shrink-0">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <span>In an emergency, call <strong className="text-white">112</strong> / <strong className="text-white">108</strong></span>
+            <a href="https://duogen.in" target="_blank" rel="noopener" className="inline-flex items-center gap-2 hover:text-white">
+              <Image src="/duogen.png" alt="" width={28} height={28} className="size-7 rounded-md" />
+              <span>Powered by <strong className="font-semibold text-white">DuoGen</strong></span>
+            </a>
           </div>
         </div>
       </div>
