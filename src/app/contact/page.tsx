@@ -5,13 +5,15 @@ import { inCity, pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { LungArt } from "@/components/art/LungArt";
 import { Button } from "@/components/ui/Button";
+import { ClinicGallery } from "@/components/ui/ClinicGallery";
 import { Emergency } from "@/components/ui/Emergency";
 import { PlaceholderTag } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export const metadata = pageMeta({
   title: `Contact & Location: ${site.clinic}${inCity}`,
-  description: `Contact ${site.clinic}: phone, WhatsApp, email, consulting hours and directions to the clinic of pulmonologist ${site.doctor.name}.`,
+  description: `Contact ${site.clinic}: phone, address, consulting hours and directions to the clinic of pulmonologist ${site.doctor.name}.`,
   path: "/contact",
 });
 
@@ -97,6 +99,13 @@ export default function Contact() {
             </Reveal>
             <Reveal delay={0.1}><Emergency /></Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="section-y pt-0" aria-labelledby="clinic-title">
+        <div className="container-x">
+          <SectionHeader id="clinic-title" eyebrow="Our clinic" title="What to look for when you arrive." />
+          <ClinicGallery />
         </div>
       </section>
     </>

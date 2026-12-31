@@ -23,7 +23,7 @@ export const site = {
   descriptor: "Pulmonology & Respiratory Care",
 
   /** City for local SEO ("Pulmonologist in <city>"). Empty = omitted. */
-  city: "",
+  city: "Salem",
 
   doctor: {
     name: "Dr. C. Siddhuraj",
@@ -36,20 +36,20 @@ export const site = {
 
   contact: {
     /** Digits with country code, no "+" or spaces, e.g. "919876543210". */
-    phone: "",
+    phone: "919042293068",
     /** How the number is shown, e.g. "+91 98765 43210". */
-    phoneDisplay: "",
+    phoneDisplay: "+91 90422 93068",
     /** WhatsApp number, digits with country code. Often the same as phone. */
     whatsapp: "",
     email: "",
     /** Full street address, one line. */
-    address: "",
+    address: "417, Trichy Main Road, Gugai, Salem, Tamil Nadu 636006",
     /** e.g. [{ days: "Mon – Sat", time: "9:00 am – 1:00 pm" }] */
-    hours: [] as { days: string; time: string }[],
+    hours: [{ days: "Monday – Saturday", time: "3:00 pm – 8:00 pm" }] as { days: string; time: string }[],
     /** Google Maps link for "Get directions". */
     mapsUrl: "https://share.google/iwFTdsrHZ7Xy8xYKQ",
     /** Text Google Maps should search to embed the map, e.g. "Swaasam Chest Clinic, <street>, <city>". Empty = no embed. */
-    mapEmbedQuery: "",
+    mapEmbedQuery: "Swaasam chest clinic, Dr. C. Siddhuraj, D, 417, Trichy Main Rd, Salem, Tamil Nadu 636006",
   },
 
   /** Shown only in development, never in a production build. */
@@ -81,6 +81,15 @@ export const site = {
    * anatomical artwork instead, and never a stock photo.
    */
   portrait: { src: "/doctor.jpg", width: 1067, height: 1280 } as null | { src: string; width: number; height: number },
+
+  /** Clinic photos in /public/clinic. The first is shown largest; the layout fits five. */
+  gallery: [
+    { src: "/clinic/reception.jpg", alt: "Reception and waiting room at Swaasam Chest Clinic", caption: "Reception" },
+    { src: "/clinic/waiting-area.jpg", alt: "Front desk and seating in the waiting area", caption: "Waiting area" },
+    { src: "/clinic/entrance.jpg", alt: "Reception seen through the glass front of the clinic", caption: "Entrance" },
+    { src: "/clinic/signboard.jpg", alt: "Illuminated Swaasam Chest Clinic signboard above the entrance", caption: "Clinic front" },
+    { src: "/clinic/street-sign.jpg", alt: "Tamil Swaasam Chest Clinic sign on Trichy Main Road", caption: "Sign on Trichy Main Road" },
+  ],
 
   /** Link to the clinic's Google reviews, used when there are no testimonials. */
   reviewsUrl: "https://share.google/iwFTdsrHZ7Xy8xYKQ",

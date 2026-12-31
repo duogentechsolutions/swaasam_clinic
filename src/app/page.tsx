@@ -9,6 +9,7 @@ import { ServicesTabs } from "@/components/home/ServicesTabs";
 import { Journey } from "@/components/home/Journey";
 import { Voices } from "@/components/home/Voices";
 import { CtaBand } from "@/components/layout/CtaBand";
+import { ClinicGallery } from "@/components/ui/ClinicGallery";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArticleCard } from "@/components/ui/ArticleCard";
 import { Button } from "@/components/ui/Button";
@@ -38,6 +39,17 @@ export default function Home() {
         <div className="container-x">
           <SectionHeader id="journey-title" eyebrow="Your care journey" title="A simple path from first visit to better breathing." />
           <Journey />
+        </div>
+      </section>
+
+      <section className="section-y pt-0" aria-labelledby="clinic-title">
+        <div className="container-x">
+          <SectionHeader
+            id="clinic-title" eyebrow="Our clinic" title="Visit us in Gugai, Salem."
+            lead="On Trichy Main Road, open for consultations Monday to Saturday, 3 pm to 8 pm."
+            action={<Button href="/contact" variant="secondary" arrow>Contact & directions</Button>}
+          />
+          <ClinicGallery />
         </div>
       </section>
 

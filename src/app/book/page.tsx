@@ -20,6 +20,13 @@ const next = [
   { icon: MapPin, t: "Visit the clinic", b: "Bring previous reports, scans and a list of your medicines." },
 ];
 
+/** Steps shown while appointments are arranged by phone, without the form. */
+const nextByPhone = [
+  { icon: Phone, t: "Call the clinic", b: "Tell us your concern and when you would like to come in." },
+  { icon: CalendarCheck, t: "Agree a time", b: "The clinic confirms your slot based on availability." },
+  next[2],
+];
+
 export default function Book() {
   const showForm = bookingConfigured || SHOW_PLACEHOLDERS;
   return (
@@ -32,11 +39,19 @@ export default function Book() {
               <BookingForm />
             ) : (
               <div className="rounded-3xl border border-line bg-white p-8 sm:p-10">
-                <h2 className="text-2xl font-extrabold">Online requests are coming soon</h2>
-                <p className="mt-3 text-muted">Until then, please contact the clinic directly to arrange your consultation.</p>
-                <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-teal px-6 font-semibold text-white">
-                  <MapPin className="size-4" aria-hidden="true" /> Find the clinic
-                </a>
+                <h2 className="text-2xl font-extrabold">{telHref ? "Call to book your appointment" : "Online requests are coming soon"}</h2>
+                <p className="mt-3 text-muted">{telHref ? "Appointments are arranged by phone. Call the clinic to choose a convenient time." : "Until then, please contact the clinic directly to arrange your consultation."}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {telHref && (
+                    <a href={telHref} className="inline-flex h-12 items-center gap-2 rounded-full bg-teal px-6 font-semibold text-white">
+                      <Phone className="size-4" aria-hidden="true" /> Call {contact.phoneDisplay?.value}
+                    </a>
+                  )}
+                  <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-full px-6 font-semibold ${telHref ? "border border-line text-navy" : "bg-teal text-white"}`}>
+                    <MapPin className="size-4" aria-hidden="true" /> Find the clinic
+                  </a>
+                </div>
+                {contact.hours && <p className="mt-5 text-sm text-muted">Consulting hours: {contact.hours.value.map((h) => `${h.days}, ${h.time}`).join("; ")}</p>}
               </div>
             )}
           </Reveal>
@@ -45,7 +60,7 @@ export default function Book() {
             <Reveal delay={0.08} className="rounded-3xl bg-navy p-8 text-white">
               <h2 className="font-display text-xl font-bold !text-white">What happens next</h2>
               <ol className="mt-6 space-y-6">
-                {next.map((n, i) => (
+                {(showForm ? next : nextByPhone).map((n, i) => (
                   <li key={n.t} className="flex gap-4">
                     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-teal-200"><n.icon className="size-5" aria-hidden="true" /></span>
                     <div>
